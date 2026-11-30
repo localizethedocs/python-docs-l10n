@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.16\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-16 09:11+0000\n"
+"POT-Creation-Date: 2026-11-30 21:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,8 +44,9 @@ msgstr ""
 msgid ""
 "Declares that *function* should be used as a \"reduction\" function for "
 "objects of type *type*.  *function* must return either a string or a tuple "
-"containing between two and six elements. See the :attr:`~pickle.Pickler."
-"dispatch_table` for more details on the interface of *function*."
+"containing between two and six elements. See "
+"the :attr:`~pickle.Pickler.dispatch_table` for more details on the interface "
+"of *function*."
 msgstr ""
 
 #: ../../../library/copyreg.rst:35
@@ -61,11 +62,36 @@ msgid ""
 "reduction functions."
 msgstr ""
 
-#: ../../../library/copyreg.rst:43
+#: ../../../library/copyreg.rst:45
+msgid ""
+"A wrapper for an object which is pickled weakly. Reduction functions can use "
+"it to pickle objects to which the reconstructed object only holds weak "
+"references. For example, a weak reference is reduced to ``(weakref.ref, "
+"(Proxy(referent),))``."
+msgstr ""
+
+#: ../../../library/copyreg.rst:51
+msgid ""
+"A proxy is pickled as the wrapped object *obj*, which is unpickled in its "
+"place. *obj* must also be strongly referenced elsewhere in the same pickle; "
+"otherwise pickling raises :exc:`pickle.PicklingError`."
+msgstr ""
+
+#: ../../../library/copyreg.rst:56
+msgid ""
+":func:`copy.copy` of a proxy returns *obj*, and :func:`copy.deepcopy` "
+"returns the deep copy of *obj*."
+msgstr ""
+
+#: ../../../library/copyreg.rst:61
+msgid "The wrapped object."
+msgstr ""
+
+#: ../../../library/copyreg.rst:67
 msgid "Example"
 msgstr ""
 
-#: ../../../library/copyreg.rst:45
+#: ../../../library/copyreg.rst:69
 msgid ""
 "The example below would like to show how to register a pickle function and "
 "how it will be used:"
