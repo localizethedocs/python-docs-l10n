@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.16\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 09:54+0000\n"
+"POT-Creation-Date: 2026-12-07 22:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,12 +50,12 @@ msgstr ""
 #: ../../../c-api/list.rst:40
 msgid ""
 "If *len* is greater than zero, the returned list object's items are set to "
-"``NULL``. Thus you cannot use abstract API functions such as :c:func:"
-"`PySequence_SetItem` or expose the object to Python code before setting all "
-"items to a real object with :c:func:`PyList_SetItem` or :c:func:"
-"`PyList_SET_ITEM()`. The following APIs are safe APIs before the list is "
-"fully initialized: :c:func:`PyList_SetItem()` and :c:func:"
-"`PyList_SET_ITEM()`."
+"``NULL``. Thus you cannot use abstract API functions such "
+"as :c:func:`PySequence_SetItem` or expose the object to Python code before "
+"setting all items to a real object with :c:func:`PyList_SetItem` "
+"or :c:func:`PyList_SET_ITEM()`. The following APIs are safe APIs before the "
+"list is fully initialized: :c:func:`PyList_SetItem()` "
+"and :c:func:`PyList_SET_ITEM()`."
 msgstr ""
 
 #: ../../../c-api/list.rst:53
@@ -85,8 +85,8 @@ msgstr ""
 #: ../../../c-api/list.rst:79 ../../../c-api/list.rst:91
 msgid ""
 "In the :term:`free-threaded build`, the returned :term:`borrowed reference` "
-"may become invalid if another thread modifies the list concurrently. Prefer :"
-"c:func:`PyList_GetItemRef`, which returns a :term:`strong reference`."
+"may become invalid if another thread modifies the list concurrently. "
+"Prefer :c:func:`PyList_GetItemRef`, which returns a :term:`strong reference`."
 msgstr ""
 
 #: ../../../c-api/list.rst:87
@@ -115,23 +115,25 @@ msgstr ""
 
 #: ../../../c-api/list.rst:116
 msgid ""
-"Bounds checking is performed as an assertion if Python is built in :ref:"
-"`debug mode <debug-build>` or :option:`with assertions <--with-assertions>`."
+"Bounds checking is performed as an assertion if Python is built "
+"in :ref:`debug mode <debug-build>` or :option:`with assertions <--with-"
+"assertions>`."
 msgstr ""
 
 #: ../../../c-api/list.rst:122
 msgid ""
-"This macro \":term:`steals <steal>`\" a reference to *item*, and, unlike :c:"
-"func:`PyList_SetItem`, does *not* discard a reference to any item that is "
-"being replaced; any reference in *list* at position *i* will be leaked."
+"This macro \":term:`steals <steal>`\" a reference to *item*, and, "
+"unlike :c:func:`PyList_SetItem`, does *not* discard a reference to any item "
+"that is being replaced; any reference in *list* at position *i* will be "
+"leaked."
 msgstr ""
 
 #: ../../../c-api/list.rst:129
 msgid ""
 "In the :term:`free-threaded build`, this macro has no internal "
 "synchronization. It is normally only used to fill in new lists where no "
-"other thread has a reference to the list. If the list may be shared, use :c:"
-"func:`PyList_SetItem` instead, which uses a :term:`per-object lock`."
+"other thread has a reference to the list. If the list may be shared, "
+"use :c:func:`PyList_SetItem` instead, which uses a :term:`per-object lock`."
 msgstr ""
 
 #: ../../../c-api/list.rst:138
@@ -187,11 +189,11 @@ msgstr ""
 
 #: ../../../c-api/list.rst:185
 msgid ""
-"In the :term:`free-threaded build`, when *iterable* is a :class:`list`, :"
-"class:`set`, :class:`dict`, or dict view, both *list* and *iterable* (or its "
-"underlying dict) are locked for the duration of the operation. For other "
-"iterables, only *list* is locked; *iterable* may be concurrently modified by "
-"another thread."
+"In the :term:`free-threaded build`, when *iterable* is "
+"a :class:`list`, :class:`set`, :class:`dict`, or dict view, both *list* and "
+"*iterable* (or its underlying dict) are locked for the duration of the "
+"operation. For other iterables, only *list* is locked; *iterable* may be "
+"concurrently modified by another thread."
 msgstr ""
 
 #: ../../../c-api/list.rst:194
@@ -215,10 +217,11 @@ msgstr ""
 
 #: ../../../c-api/list.rst:211
 msgid ""
-"In the :term:`free-threaded build`, element comparison via :meth:`~object."
-"__lt__` can execute arbitrary Python code, during which the :term:`per-"
-"object lock` may be temporarily released. For built-in types (:class:`str`, :"
-"class:`int`, :class:`float`), the lock is not released during comparison."
+"In the :term:`free-threaded build`, element comparison "
+"via :meth:`~object.__lt__` can execute arbitrary Python code, during which "
+"the :term:`per-object lock` may be temporarily released. For built-in types "
+"(:class:`str`, :class:`int`, :class:`float`), the lock is not released "
+"during comparison."
 msgstr ""
 
 #: ../../../c-api/list.rst:220
@@ -231,6 +234,144 @@ msgstr ""
 msgid ""
 "Return a new tuple object containing the contents of *list*; equivalent to "
 "``tuple(list)``."
+msgstr ""
+
+#: ../../../c-api/list.rst:235
+msgid "PyListBuilder"
+msgstr ""
+
+#: ../../../c-api/list.rst:237
+msgid ""
+"The :c:type:`PyListBuilder` API can be used to create a Python :class:`list` "
+"object."
+msgstr ""
+
+#: ../../../c-api/list.rst:240
+msgid ""
+"On the free-threaded build, it's more efficient than the ``PyList`` C API to "
+"create a :class:`list`, because it can avoid the critical section on the "
+"created list."
+msgstr ""
+
+#: ../../../c-api/list.rst:249
+msgid "A list builder object."
+msgstr ""
+
+#: ../../../c-api/list.rst:251
+msgid ""
+"The API is **not thread safe**. To share a builder with multiple threads, "
+"external synchronization is needed."
+msgstr ""
+
+#: ../../../c-api/list.rst:254
+msgid ""
+"The instance must be destroyed by :c:func:`PyListBuilder_Finish` on success, "
+"or :c:func:`PyListBuilder_Discard` on error."
+msgstr ""
+
+#: ../../../c-api/list.rst:260
+msgid "Create a :c:type:`PyListBuilder` and preallocate *size* items."
+msgstr ""
+
+#: ../../../c-api/list.rst:262
+msgid "On error, set an exception and return ``NULL``."
+msgstr ""
+
+#: ../../../c-api/list.rst:264
+msgid "*size* must be positive or zero."
+msgstr ""
+
+#: ../../../c-api/list.rst:268
+msgid ""
+"Finish a :c:type:`PyListBuilder` created by :c:func:`PyListBuilder_Create`."
+msgstr ""
+
+#: ../../../c-api/list.rst:271
+msgid ""
+"On success, return a Python :class:`list` object. On error, set an exception "
+"and return ``NULL``."
+msgstr ""
+
+#: ../../../c-api/list.rst:274
+msgid ""
+"The builder instance is invalid after the call in any case. No API can be "
+"called on the builder after :c:func:`PyListBuilder_Finish`."
+msgstr ""
+
+#: ../../../c-api/list.rst:279
+msgid ""
+"Discard a :c:type:`PyListBuilder` created by :c:func:`PyListBuilder_Create`."
+msgstr ""
+
+#: ../../../c-api/list.rst:281
+msgid "Do nothing if *builder* is ``NULL``."
+msgstr ""
+
+#: ../../../c-api/list.rst:283
+msgid ""
+"The builder instance is invalid after the call. No API can be called on the "
+"builder after :c:func:`PyListBuilder_Discard`."
+msgstr ""
+
+#: ../../../c-api/list.rst:288
+msgid "Append an item to the list builder. Similar to :c:func:`PyList_Append`."
+msgstr ""
+
+#: ../../../c-api/list.rst:291 ../../../c-api/list.rst:304
+#: ../../../c-api/list.rst:317
+msgid ""
+"On success, return ``0``. On error, set an exception, leave the builder "
+"unchanged, and return ``-1``."
+msgstr ""
+
+#: ../../../c-api/list.rst:296
+msgid ""
+"Same as :c:func:`PyListBuilder_Append`, except this function :term:`steals "
+"<steal>` the reference to *item*."
+msgstr ""
+
+#: ../../../c-api/list.rst:301
+msgid ""
+"Extend the list builder with the contents of *iterable*. Similar "
+"to :c:func:`PyList_Extend`."
+msgstr ""
+
+#: ../../../c-api/list.rst:307
+msgid ""
+"If consuming *iterable* raises an exception, the builder is restored to its "
+"previous state, that is, items added by a failed call are discarded. "
+"However, note that *iterable* is not reverted: items consumed from an "
+"iterator are not added back."
+msgstr ""
+
+#: ../../../c-api/list.rst:314
+msgid ""
+"Extend the list builder with the contents of *items*: copy references from "
+"*items* to the list builder."
+msgstr ""
+
+#: ../../../c-api/list.rst:320
+msgid "*nitem* must not be negative."
+msgstr ""
+
+#: ../../../c-api/list.rst:322
+msgid ""
+"On failure, the builder is restored to its previous state. That is, items "
+"added by a failed call are discarded from the builder."
+msgstr ""
+
+#: ../../../c-api/list.rst:327
+msgid ""
+"Same as :c:func:`PyListBuilder_ExtendArray`, but :term:`steal` references "
+"instead of copying them."
+msgstr ""
+
+#: ../../../c-api/list.rst:330
+msgid ""
+"The caller must hold a strong reference to each item in *item*. Both on "
+"success and on error, these references are transferred to the builder; the "
+"caller must not use them after the call. (To clarify: on error, the "
+"references are \"lost\".)"
 msgstr ""
 
 #: ../../../c-api/list.rst:8
