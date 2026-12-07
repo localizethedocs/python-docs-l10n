@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.16\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 15:56+0000\n"
+"POT-Creation-Date: 2026-12-07 22:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1150,20 +1150,20 @@ msgid ""
 "for the following objects: ``None``, ``True``, ``False``, and exact "
 "instances "
 "of :class:`int`, :class:`float`, :class:`bytes`, :class:`str`, :class:`dict`, :class:`set`, :class:`frozenset`, :class:`list` "
-"and :class:`tuple`."
+"and :class:`tuple`. It is never called for :class:`copyreg.Proxy` objects."
 msgstr ""
 
-#: ../../../library/pickle.rst:928
+#: ../../../library/pickle.rst:929
 msgid ""
 "Here is a simple example where we allow pickling and reconstructing a given "
 "class::"
 msgstr ""
 
-#: ../../../library/pickle.rst:963
+#: ../../../library/pickle.rst:964
 msgid "Out-of-band Buffers"
 msgstr ""
 
-#: ../../../library/pickle.rst:967
+#: ../../../library/pickle.rst:968
 msgid ""
 "In some contexts, the :mod:`!pickle` module is used to transfer massive "
 "amounts of data.  Therefore, it can be important to minimize the number of "
@@ -1173,7 +1173,7 @@ msgid ""
 "involves copying data to and from the pickle stream."
 msgstr ""
 
-#: ../../../library/pickle.rst:974
+#: ../../../library/pickle.rst:975
 msgid ""
 "This constraint can be eschewed if both the *provider* (the implementation "
 "of the object types to be transferred) and the *consumer* (the "
@@ -1181,11 +1181,11 @@ msgid ""
 "transfer facilities provided by pickle protocol 5 and higher."
 msgstr ""
 
-#: ../../../library/pickle.rst:980
+#: ../../../library/pickle.rst:981
 msgid "Provider API"
 msgstr ""
 
-#: ../../../library/pickle.rst:982
+#: ../../../library/pickle.rst:983
 msgid ""
 "The large data objects to be pickled must implement "
 "a :meth:`~object.__reduce_ex__` method specialized for protocol 5 and "
@@ -1193,7 +1193,7 @@ msgid ""
 "a :class:`bytes` object) for any large data."
 msgstr ""
 
-#: ../../../library/pickle.rst:987
+#: ../../../library/pickle.rst:988
 msgid ""
 "A :class:`PickleBuffer` object *signals* that the underlying buffer is "
 "eligible for out-of-band data transfer.  Those objects remain compatible "
@@ -1202,17 +1202,17 @@ msgid ""
 "themselves."
 msgstr ""
 
-#: ../../../library/pickle.rst:994
+#: ../../../library/pickle.rst:995
 msgid "Consumer API"
 msgstr ""
 
-#: ../../../library/pickle.rst:996
+#: ../../../library/pickle.rst:997
 msgid ""
 "A communications system can enable custom handling of "
 "the :class:`PickleBuffer` objects generated when serializing an object graph."
 msgstr ""
 
-#: ../../../library/pickle.rst:999
+#: ../../../library/pickle.rst:1000
 msgid ""
 "On the sending side, it needs to pass a *buffer_callback* argument "
 "to :class:`Pickler` (or to the :func:`dump` or :func:`dumps` function), "
@@ -1222,7 +1222,7 @@ msgid ""
 "will be inserted."
 msgstr ""
 
-#: ../../../library/pickle.rst:1006
+#: ../../../library/pickle.rst:1007
 msgid ""
 "On the receiving side, it needs to pass a *buffers* argument "
 "to :class:`Unpickler` (or to the :func:`load` or :func:`loads` function), "
@@ -1233,7 +1233,7 @@ msgid ""
 "original :class:`PickleBuffer` objects."
 msgstr ""
 
-#: ../../../library/pickle.rst:1014
+#: ../../../library/pickle.rst:1015
 msgid ""
 "Between the sending side and the receiving side, the communications system "
 "is free to implement its own transfer mechanism for out-of-band buffers. "
@@ -1241,36 +1241,36 @@ msgid ""
 "dependent compression."
 msgstr ""
 
-#: ../../../library/pickle.rst:1020
+#: ../../../library/pickle.rst:1021
 msgid "Example"
 msgstr ""
 
-#: ../../../library/pickle.rst:1022
+#: ../../../library/pickle.rst:1023
 msgid ""
 "Here is a trivial example where we implement a :class:`bytearray` subclass "
 "able to participate in out-of-band buffer pickling::"
 msgstr ""
 
-#: ../../../library/pickle.rst:1046
+#: ../../../library/pickle.rst:1047
 msgid ""
 "The reconstructor (the ``_reconstruct`` class method) returns the buffer's "
 "providing object if it has the right type.  This is an easy way to simulate "
 "zero-copy behaviour on this toy example."
 msgstr ""
 
-#: ../../../library/pickle.rst:1050
+#: ../../../library/pickle.rst:1051
 msgid ""
 "On the consumer side, we can pickle those objects the usual way, which when "
 "unserialized will give us a copy of the original object::"
 msgstr ""
 
-#: ../../../library/pickle.rst:1059
+#: ../../../library/pickle.rst:1060
 msgid ""
 "But if we pass a *buffer_callback* and then give back the accumulated "
 "buffers when unserializing, we are able to get back the original object::"
 msgstr ""
 
-#: ../../../library/pickle.rst:1069
+#: ../../../library/pickle.rst:1070
 msgid ""
 "This example is limited by the fact that :class:`bytearray` allocates its "
 "own memory: you cannot create a :class:`bytearray` instance that is backed "
@@ -1280,15 +1280,15 @@ msgid ""
 "processes or systems."
 msgstr ""
 
-#: ../../../library/pickle.rst:1076
+#: ../../../library/pickle.rst:1077
 msgid ":pep:`574` -- Pickle protocol 5 with out-of-band data"
 msgstr ""
 
-#: ../../../library/pickle.rst:1082
+#: ../../../library/pickle.rst:1083
 msgid "Restricting Globals"
 msgstr ""
 
-#: ../../../library/pickle.rst:1087
+#: ../../../library/pickle.rst:1088
 msgid ""
 "By default, unpickling will import any class or function that it finds in "
 "the pickle data.  For many applications, this behaviour is unacceptable as "
@@ -1296,7 +1296,7 @@ msgid ""
 "what this hand-crafted pickle data stream does when loaded::"
 msgstr ""
 
-#: ../../../library/pickle.rst:1097
+#: ../../../library/pickle.rst:1098
 msgid ""
 "In this example, the unpickler imports the :func:`os.system` function and "
 "then apply the string argument \"echo hello world\".  Although this example "
@@ -1304,7 +1304,7 @@ msgid ""
 "system."
 msgstr ""
 
-#: ../../../library/pickle.rst:1101
+#: ../../../library/pickle.rst:1102
 msgid ""
 "For this reason, you may want to control what gets unpickled by "
 "customizing :meth:`Unpickler.find_class`.  Unlike its name "
@@ -1313,17 +1313,17 @@ msgid ""
 "forbid globals or restrict them to a safe subset."
 msgstr ""
 
-#: ../../../library/pickle.rst:1107
+#: ../../../library/pickle.rst:1108
 msgid ""
 "Here is an example of an unpickler allowing only few safe classes from "
 "the :mod:`builtins` module to be loaded::"
 msgstr ""
 
-#: ../../../library/pickle.rst:1136
+#: ../../../library/pickle.rst:1137
 msgid "A sample usage of our unpickler working as intended::"
 msgstr ""
 
-#: ../../../library/pickle.rst:1155
+#: ../../../library/pickle.rst:1156
 msgid ""
 "As our examples shows, you have to be careful with what you allow to be "
 "unpickled.  Therefore if security is a concern, you may want to consider "
@@ -1331,35 +1331,35 @@ msgid ""
 "party solutions."
 msgstr ""
 
-#: ../../../library/pickle.rst:1162
+#: ../../../library/pickle.rst:1163
 msgid "Performance"
 msgstr ""
 
-#: ../../../library/pickle.rst:1164
+#: ../../../library/pickle.rst:1165
 msgid ""
 "Recent versions of the pickle protocol (from protocol 2 and upwards) feature "
 "efficient binary encodings for several common features and built-in types. "
 "Also, the :mod:`!pickle` module has a transparent optimizer written in C."
 msgstr ""
 
-#: ../../../library/pickle.rst:1172
+#: ../../../library/pickle.rst:1173
 msgid "Examples"
 msgstr ""
 
-#: ../../../library/pickle.rst:1174
+#: ../../../library/pickle.rst:1175
 msgid ""
 "For the simplest code, use the :func:`dump` and :func:`load` functions. ::"
 msgstr ""
 
-#: ../../../library/pickle.rst:1190
+#: ../../../library/pickle.rst:1191
 msgid "The following example reads the resulting pickled data. ::"
 msgstr ""
 
-#: ../../../library/pickle.rst:1207
+#: ../../../library/pickle.rst:1208
 msgid "Command-line interface"
 msgstr ""
 
-#: ../../../library/pickle.rst:1209
+#: ../../../library/pickle.rst:1210
 msgid ""
 "The :mod:`!pickle` module can be invoked as a script from the command line, "
 "it will display contents of the pickle files. However, when the pickle file "
@@ -1368,82 +1368,82 @@ msgid ""
 "see :ref:`pickletools CLI usage <pickletools-cli>`."
 msgstr ""
 
-#: ../../../library/pickle.rst:1219
+#: ../../../library/pickle.rst:1220
 msgid "The following option is accepted:"
 msgstr ""
 
-#: ../../../library/pickle.rst:1225
+#: ../../../library/pickle.rst:1226
 msgid ""
 "A pickle file to read, or ``-`` to indicate reading from standard input."
 msgstr ""
 
-#: ../../../library/pickle.rst:1230
+#: ../../../library/pickle.rst:1231
 msgid "Module :mod:`copyreg`"
 msgstr ""
 
-#: ../../../library/pickle.rst:1231
+#: ../../../library/pickle.rst:1232
 msgid "Pickle interface constructor registration for extension types."
 msgstr ""
 
-#: ../../../library/pickle.rst:1233
+#: ../../../library/pickle.rst:1234
 msgid "Module :mod:`pickletools`"
 msgstr ""
 
-#: ../../../library/pickle.rst:1234
+#: ../../../library/pickle.rst:1235
 msgid "Tools for working with and analyzing pickled data."
 msgstr ""
 
-#: ../../../library/pickle.rst:1236
+#: ../../../library/pickle.rst:1237
 msgid "Module :mod:`shelve`"
 msgstr ""
 
-#: ../../../library/pickle.rst:1237
+#: ../../../library/pickle.rst:1238
 msgid "Indexed databases of objects; uses :mod:`!pickle`."
 msgstr ""
 
-#: ../../../library/pickle.rst:1239
+#: ../../../library/pickle.rst:1240
 msgid "Module :mod:`copy`"
 msgstr ""
 
-#: ../../../library/pickle.rst:1240
+#: ../../../library/pickle.rst:1241
 msgid "Shallow and deep object copying."
 msgstr ""
 
-#: ../../../library/pickle.rst:1242
+#: ../../../library/pickle.rst:1243
 msgid "Module :mod:`marshal`"
 msgstr ""
 
-#: ../../../library/pickle.rst:1243
+#: ../../../library/pickle.rst:1244
 msgid "High-performance serialization of built-in types."
 msgstr ""
 
-#: ../../../library/pickle.rst:1247
+#: ../../../library/pickle.rst:1248
 msgid "Footnotes"
 msgstr ""
 
-#: ../../../library/pickle.rst:1248
+#: ../../../library/pickle.rst:1249
 msgid "Don't confuse this with the :mod:`marshal` module"
 msgstr ""
 
-#: ../../../library/pickle.rst:1250
+#: ../../../library/pickle.rst:1251
 msgid ""
 "This is why :keyword:`lambda` functions cannot be pickled:  all :keyword:`!"
 "lambda` functions share the same name:  ``<lambda>``."
 msgstr ""
 
-#: ../../../library/pickle.rst:1253
+#: ../../../library/pickle.rst:1254
 msgid ""
 "The exception raised will likely be an :exc:`ImportError` or "
 "an :exc:`AttributeError` but it could be something else."
 msgstr ""
 
-#: ../../../library/pickle.rst:1256
+#: ../../../library/pickle.rst:1257
 msgid ""
 "The :mod:`copy` module uses this protocol for shallow and deep copying "
 "operations."
 msgstr ""
 
-#: ../../../library/pickle.rst:1259
+#: ../../../library/pickle.rst:1260
 msgid ""
 "The limitation on alphanumeric characters is due to the fact that persistent "
 "IDs in protocol 0 are delimited by the newline character.  Therefore if any "
@@ -1507,6 +1507,6 @@ msgstr ""
 msgid "__setstate__() (copy protocol)"
 msgstr ""
 
-#: ../../../library/pickle.rst:1084
+#: ../../../library/pickle.rst:1085
 msgid "find_class() (pickle protocol)"
 msgstr ""
