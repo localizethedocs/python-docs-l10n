@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 13:27+0000\n"
+"POT-Creation-Date: 2026-12-09 23:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,8 +30,8 @@ msgid ""
 ":mod:`!xml.dom.minidom` is a minimal implementation of the Document Object "
 "Model interface, with an API similar to that in other languages.  It is "
 "intended to be simpler than the full DOM and also significantly smaller.  "
-"Users who are not already proficient with the DOM should consider using the :"
-"mod:`xml.etree.ElementTree` module for their XML processing instead."
+"Users who are not already proficient with the DOM should consider using "
+"the :mod:`xml.etree.ElementTree` module for their XML processing instead."
 msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:24
@@ -42,8 +42,8 @@ msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:28
 msgid ""
-"DOM applications typically start by parsing some XML into a DOM.  With :mod:"
-"`!xml.dom.minidom`, this is done through the parse functions::"
+"DOM applications typically start by parsing some XML into a DOM.  "
+"With :mod:`!xml.dom.minidom`, this is done through the parse functions::"
 msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:40
@@ -69,8 +69,8 @@ msgstr ""
 #: ../../../library/xml.dom.minidom.rst:57
 msgid ""
 "Return a :class:`Document` that represents the *string*. This method creates "
-"an :class:`io.StringIO` object for the string and passes that on to :func:"
-"`parse`."
+"an :class:`io.StringIO` object for the string and passes that on "
+"to :func:`parse`."
 msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:60
@@ -93,29 +93,29 @@ msgstr ""
 #: ../../../library/xml.dom.minidom.rst:70
 msgid ""
 "You can also create a :class:`Document` by calling a method on a \"DOM "
-"Implementation\" object.  You can get this object either by calling the :"
-"func:`getDOMImplementation` function in the :mod:`xml.dom` package or the :"
-"mod:`!xml.dom.minidom` module.  Once you have a :class:`Document`, you can "
-"add child nodes to it to populate the DOM::"
+"Implementation\" object.  You can get this object either by calling "
+"the :func:`getDOMImplementation` function in the :mod:`xml.dom` package or "
+"the :mod:`!xml.dom.minidom` module.  Once you have a :class:`Document`, you "
+"can add child nodes to it to populate the DOM::"
 msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:85
 msgid ""
 "Once you have a DOM document object, you can access the parts of your XML "
 "document through its properties and methods.  These properties are defined "
-"in the DOM specification.  The main property of the document object is the :"
-"attr:`documentElement` property.  It gives you the main element in the XML "
-"document: the one that holds all others.  Here is an example program::"
+"in the DOM specification.  The main property of the document object is "
+"the :attr:`documentElement` property.  It gives you the main element in the "
+"XML document: the one that holds all others.  Here is an example program::"
 msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:94
 msgid ""
-"When you are finished with a DOM tree, you may optionally call the :meth:"
-"`unlink` method to encourage early cleanup of the now-unneeded objects.  :"
-"meth:`unlink` is an :mod:`!xml.dom.minidom`\\ -specific extension to the DOM "
-"API that renders the node and its descendants essentially useless.  "
-"Otherwise, Python's garbage collector will eventually take care of the "
-"objects in the tree."
+"When you are finished with a DOM tree, you may optionally call "
+"the :meth:`unlink` method to encourage early cleanup of the now-unneeded "
+"objects.  :meth:`unlink` is an :mod:`!xml.dom.minidom`\\ -specific extension "
+"to the DOM API that renders the node and its descendants essentially "
+"useless.  Otherwise, Python's garbage collector will eventually take care of "
+"the objects in the tree."
 msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:103
@@ -135,9 +135,9 @@ msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:112
 msgid ""
-"The definition of the DOM API for Python is given as part of the :mod:`xml."
-"dom` module documentation.  This section lists the differences between the "
-"API and :mod:`!xml.dom.minidom`."
+"The definition of the DOM API for Python is given as part of "
+"the :mod:`xml.dom` module documentation.  This section lists the differences "
+"between the API and :mod:`!xml.dom.minidom`."
 msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:119
@@ -153,8 +153,8 @@ msgstr ""
 #: ../../../library/xml.dom.minidom.rst:126
 msgid ""
 "You can avoid calling this method explicitly by using the :keyword:`with` "
-"statement. The following code will automatically unlink *dom* when the :"
-"keyword:`!with` block is exited::"
+"statement. The following code will automatically unlink *dom* when "
+"the :keyword:`!with` block is exited::"
 msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:137
@@ -184,23 +184,32 @@ msgstr ""
 
 #: ../../../library/xml.dom.minidom.rst:154
 msgid ""
+":exc:`ValueError` is raised if the content of the node cannot be represented "
+"in XML, for example if a comment contains ``\"--\"`` or a CDATA section "
+"contains ``\"]]>\"``. The characters are not checked: the text, the "
+"attribute values and the content of comments, processing instructions and "
+"CDATA sections are written as is."
+msgstr ""
+
+#: ../../../library/xml.dom.minidom.rst:161
+msgid ""
 "The :meth:`writexml` method now preserves the attribute order specified by "
 "the user."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:158
-#: ../../../library/xml.dom.minidom.rst:179
-#: ../../../library/xml.dom.minidom.rst:198
+#: ../../../library/xml.dom.minidom.rst:165
+#: ../../../library/xml.dom.minidom.rst:186
+#: ../../../library/xml.dom.minidom.rst:205
 msgid "The *standalone* parameter was added."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:163
+#: ../../../library/xml.dom.minidom.rst:170
 msgid ""
 "Return a string or byte string containing the XML represented by the DOM "
 "node."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:166
+#: ../../../library/xml.dom.minidom.rst:173
 msgid ""
 "With an explicit *encoding* [1]_ argument, the result is a byte string in "
 "the specified encoding. With no *encoding* argument, the result is a Unicode "
@@ -209,64 +218,64 @@ msgid ""
 "incorrect, since UTF-8 is the default encoding of XML."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:173
-#: ../../../library/xml.dom.minidom.rst:192
+#: ../../../library/xml.dom.minidom.rst:180
+#: ../../../library/xml.dom.minidom.rst:199
 msgid "The *standalone* argument behaves exactly as in :meth:`writexml`."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:175
+#: ../../../library/xml.dom.minidom.rst:182
 msgid ""
 "The :meth:`toxml` method now preserves the attribute order specified by the "
 "user."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:185
+#: ../../../library/xml.dom.minidom.rst:192
 msgid ""
 "Return a pretty-printed version of the document. *indent* specifies the "
 "indentation string and defaults to a tabulator; *newl* specifies the string "
 "emitted at the end of each line and defaults to ``\\n``."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:189
+#: ../../../library/xml.dom.minidom.rst:196
 msgid ""
-"The *encoding* argument behaves like the corresponding argument of :meth:"
-"`toxml`."
+"The *encoding* argument behaves like the corresponding argument "
+"of :meth:`toxml`."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:194
+#: ../../../library/xml.dom.minidom.rst:201
 msgid ""
 "The :meth:`toprettyxml` method now preserves the attribute order specified "
 "by the user."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:204
+#: ../../../library/xml.dom.minidom.rst:211
 msgid "DOM Example"
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:206
+#: ../../../library/xml.dom.minidom.rst:213
 msgid ""
 "This example program is a fairly realistic example of a simple program. In "
 "this particular case, we do not take much advantage of the flexibility of "
 "the DOM."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:215
+#: ../../../library/xml.dom.minidom.rst:222
 msgid "minidom and the DOM standard"
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:217
+#: ../../../library/xml.dom.minidom.rst:224
 msgid ""
 "The :mod:`!xml.dom.minidom` module is essentially a DOM 1.0-compatible DOM "
 "with some DOM 2 features (primarily namespace features)."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:220
+#: ../../../library/xml.dom.minidom.rst:227
 msgid ""
 "Usage of the DOM interface in Python is straight-forward.  The following "
 "mapping rules apply:"
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:223
+#: ../../../library/xml.dom.minidom.rst:230
 msgid ""
 "Interfaces are accessed through instance objects. Applications should not "
 "instantiate the classes themselves; they should use the creator functions "
@@ -275,14 +284,14 @@ msgid ""
 "operations."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:228
+#: ../../../library/xml.dom.minidom.rst:235
 msgid ""
 "Operations are used as methods. Since the DOM uses only :keyword:`in` "
 "parameters, the arguments are passed in normal order (from left to right). "
 "There are no optional arguments. ``void`` operations return ``None``."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:232
+#: ../../../library/xml.dom.minidom.rst:239
 msgid ""
 "IDL attributes map to instance attributes. For compatibility with the OMG "
 "IDL language mapping for Python, an attribute ``foo`` can also be accessed "
@@ -290,13 +299,13 @@ msgid ""
 "``readonly`` attributes must not be changed; this is not enforced at runtime."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:237
+#: ../../../library/xml.dom.minidom.rst:244
 msgid ""
 "The types ``short int``, ``unsigned int``, ``unsigned long long``, and "
 "``boolean`` all map to Python integer objects."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:240
+#: ../../../library/xml.dom.minidom.rst:247
 msgid ""
 "The type ``DOMString`` maps to Python strings. :mod:`!xml.dom.minidom` "
 "supports either bytes or strings, but will normally produce strings. Values "
@@ -304,82 +313,83 @@ msgid ""
 "``null`` value by the DOM specification from the W3C."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:245
+#: ../../../library/xml.dom.minidom.rst:252
 msgid ""
 "``const`` declarations map to variables in their respective scope (e.g. "
 "``xml.dom.minidom.Node.PROCESSING_INSTRUCTION_NODE``); they must not be "
 "changed."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:248
+#: ../../../library/xml.dom.minidom.rst:255
 msgid ""
 "``DOMException`` is currently not supported in :mod:`!xml.dom.minidom`. "
-"Instead, :mod:`!xml.dom.minidom` uses standard Python exceptions such as :"
-"exc:`TypeError` and :exc:`AttributeError`."
+"Instead, :mod:`!xml.dom.minidom` uses standard Python exceptions such "
+"as :exc:`TypeError` and :exc:`AttributeError`."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:252
+#: ../../../library/xml.dom.minidom.rst:259
 msgid ""
 "Each of the :class:`~xml.dom.NodeList` and :class:`~xml.dom.NamedNodeMap` "
 "interfaces has two implementations, which provide additional methods and "
 "operations."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:256
+#: ../../../library/xml.dom.minidom.rst:263
 msgid ""
 ":attr:`~xml.dom.Node.childNodes` is a subclass of :class:`list`, or, for "
 "nodes which cannot have children, a subclass of :class:`tuple`. It supports "
 "iteration, concatenation, indexing and slicing."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:260
+#: ../../../library/xml.dom.minidom.rst:267
 msgid ""
 ":attr:`~xml.dom.Node.attributes` supports ``len()``, the :keyword:`in` "
 "operator, subscription by a name or by a ``(namespaceURI, localName)`` "
 "tuple, assignment and deletion, and the methods :meth:`!get`, :meth:`!"
 "keys`, :meth:`!keysNS`, :meth:`!values`, :meth:`!items` and :meth:`!"
-"itemsNS`. :attr:`~xml.dom.DocumentType.entities` and :attr:`~xml.dom."
-"DocumentType.notations` are read-only and support only ``len()`` and "
-"subscription by a name."
+"itemsNS`. :attr:`~xml.dom.DocumentType.entities` "
+"and :attr:`~xml.dom.DocumentType.notations` are read-only and support only "
+"``len()`` and subscription by a name."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:268
+#: ../../../library/xml.dom.minidom.rst:275
 msgid ""
-":attr:`~xml.dom.Document.strictErrorChecking` and :attr:`~xml.dom.Attr."
-"specified` are always ``False``."
+":attr:`~xml.dom.Document.strictErrorChecking` "
+"and :attr:`~xml.dom.Attr.specified` are always ``False``."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:271
+#: ../../../library/xml.dom.minidom.rst:278
 msgid ""
-":meth:`~xml.dom.Element.removeAttribute` and :meth:`~xml.dom.Element."
-"removeAttributeNS` raise :exc:`~xml.dom.NotFoundErr` if there is no matching "
-"attribute, while the DOM specifies that this has no effect."
+":meth:`~xml.dom.Element.removeAttribute` "
+"and :meth:`~xml.dom.Element.removeAttributeNS` "
+"raise :exc:`~xml.dom.NotFoundErr` if there is no matching attribute, while "
+"the DOM specifies that this has no effect."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:276
+#: ../../../library/xml.dom.minidom.rst:283
 msgid ""
 "The following interfaces have no implementation in :mod:`!xml.dom.minidom`:"
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:278
+#: ../../../library/xml.dom.minidom.rst:285
 msgid ":class:`DOMTimeStamp`"
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:280
+#: ../../../library/xml.dom.minidom.rst:287
 msgid ":class:`EntityReference`"
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:282
+#: ../../../library/xml.dom.minidom.rst:289
 msgid ""
 "Most of these reflect information in the XML document that is not of general "
 "utility to most DOM users."
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:286
+#: ../../../library/xml.dom.minidom.rst:293
 msgid "Footnotes"
 msgstr ""
 
-#: ../../../library/xml.dom.minidom.rst:287
+#: ../../../library/xml.dom.minidom.rst:294
 msgid ""
 "The encoding name included in the XML output should conform to the "
 "appropriate standards. For example, \"UTF-8\" is valid, but \"UTF8\" is not "
