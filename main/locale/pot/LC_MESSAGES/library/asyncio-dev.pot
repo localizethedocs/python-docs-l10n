@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.16\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-23 09:36+0000\n"
+"POT-Creation-Date: 2026-12-15 05:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68,9 +68,9 @@ msgstr ""
 
 #: ../../../library/asyncio-dev.rst:36
 msgid ""
-"setting the log level of the :ref:`asyncio logger <asyncio-logger>` to :py:"
-"const:`logging.DEBUG`, for example the following snippet of code can be run "
-"at startup of the application::"
+"setting the log level of the :ref:`asyncio logger <asyncio-logger>` "
+"to :py:const:`logging.DEBUG`, for example the following snippet of code can "
+"be run at startup of the application::"
 msgstr ""
 
 #: ../../../library/asyncio-dev.rst:42
@@ -86,9 +86,9 @@ msgstr ""
 
 #: ../../../library/asyncio-dev.rst:49
 msgid ""
-"Many non-threadsafe asyncio APIs (such as :meth:`loop.call_soon` and :meth:"
-"`loop.call_at` methods) raise an exception if they are called from a wrong "
-"thread."
+"Many non-threadsafe asyncio APIs (such as :meth:`loop.call_soon` "
+"and :meth:`loop.call_at` methods) raise an exception if they are called from "
+"a wrong thread."
 msgstr ""
 
 #: ../../../library/asyncio-dev.rst:53
@@ -99,9 +99,9 @@ msgstr ""
 
 #: ../../../library/asyncio-dev.rst:56
 msgid ""
-"Callbacks taking longer than 100 milliseconds are logged.  The :attr:`loop."
-"slow_callback_duration` attribute can be used to set the minimum execution "
-"duration in seconds that is considered \"slow\"."
+"Callbacks taking longer than 100 milliseconds are logged.  "
+"The :attr:`loop.slow_callback_duration` attribute can be used to set the "
+"minimum execution duration in seconds that is considered \"slow\"."
 msgstr ""
 
 #: ../../../library/asyncio-dev.rst:64
@@ -119,8 +119,8 @@ msgstr ""
 
 #: ../../../library/asyncio-dev.rst:72
 msgid ""
-"To schedule a :term:`callback` from another OS thread, the :meth:`loop."
-"call_soon_threadsafe` method should be used. Example::"
+"To schedule a :term:`callback` from another OS thread, "
+"the :meth:`loop.call_soon_threadsafe` method should be used. Example::"
 msgstr ""
 
 #: ../../../library/asyncio-dev.rst:77
@@ -133,9 +133,9 @@ msgstr ""
 
 #: ../../../library/asyncio-dev.rst:85
 msgid ""
-"To schedule a coroutine object from a different OS thread, the :func:"
-"`run_coroutine_threadsafe` function should be used. It returns a :class:"
-"`concurrent.futures.Future` to access the result::"
+"To schedule a coroutine object from a different OS thread, "
+"the :func:`run_coroutine_threadsafe` function should be used. It returns "
+"a :class:`concurrent.futures.Future` to access the result::"
 msgstr ""
 
 #: ../../../library/asyncio-dev.rst:98
@@ -144,22 +144,23 @@ msgstr ""
 
 #: ../../../library/asyncio-dev.rst:101
 msgid ""
-"The :meth:`loop.run_in_executor` method can be used with a :class:"
-"`concurrent.futures.ThreadPoolExecutor` or :class:`~concurrent.futures."
-"InterpreterPoolExecutor` to execute blocking code in a different OS thread "
-"without blocking the OS thread that the event loop runs in."
+"The :meth:`loop.run_in_executor` method can be used with "
+"a :class:`concurrent.futures.ThreadPoolExecutor` "
+"or :class:`~concurrent.futures.InterpreterPoolExecutor` to execute blocking "
+"code in a different OS thread without blocking the OS thread that the event "
+"loop runs in."
 msgstr ""
 
 #: ../../../library/asyncio-dev.rst:107
 msgid ""
 "There is currently no way to schedule coroutines or callbacks directly from "
-"a different process (such as one started with :mod:`multiprocessing`). The :"
-"ref:`asyncio-event-loop-methods` section lists APIs that can read from pipes "
-"and watch file descriptors without blocking the event loop. In addition, "
-"asyncio's :ref:`Subprocess <asyncio-subprocess>` APIs provide a way to start "
-"a process and communicate with it from the event loop. Lastly, the "
-"aforementioned :meth:`loop.run_in_executor` method can also be used with a :"
-"class:`concurrent.futures.ProcessPoolExecutor` to execute code in a "
+"a different process (such as one started with :mod:`multiprocessing`). "
+"The :ref:`asyncio-event-loop-methods` section lists APIs that can read from "
+"pipes and watch file descriptors without blocking the event loop. In "
+"addition, asyncio's :ref:`Subprocess <asyncio-subprocess>` APIs provide a "
+"way to start a process and communicate with it from the event loop. Lastly, "
+"the aforementioned :meth:`loop.run_in_executor` method can also be used with "
+"a :class:`concurrent.futures.ProcessPoolExecutor` to execute code in a "
 "different process."
 msgstr ""
 
@@ -169,12 +170,13 @@ msgstr ""
 
 #: ../../../library/asyncio-dev.rst:123
 msgid ""
-"Blocking (CPU-bound) code should not be called directly.  For example, if a "
-"function performs a CPU-intensive calculation for 1 second, all concurrent "
-"asyncio Tasks and IO operations would be delayed by 1 second."
+"Blocking code, whether :term:`CPU-bound` or :term:`I/O-bound`, should not be "
+"called directly from the event loop thread.  For example, if a function "
+"performs a CPU-intensive calculation for 1 second, all concurrent asyncio "
+"Tasks and IO operations would be delayed by 1 second."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:128
+#: ../../../library/asyncio-dev.rst:129
 msgid ""
 "An executor can be used to run a task in a different thread, including in a "
 "different interpreter, or even in a different process to avoid blocking the "
@@ -182,60 +184,60 @@ msgid ""
 "for more details."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:138
+#: ../../../library/asyncio-dev.rst:139
 msgid "Logging"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:140
+#: ../../../library/asyncio-dev.rst:141
 msgid ""
 "asyncio uses the :mod:`logging` module and all logging is performed via the "
 "``\"asyncio\"`` logger."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:143
+#: ../../../library/asyncio-dev.rst:144
 msgid ""
 "The default log level is :py:const:`logging.INFO`, which can be easily "
 "adjusted::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:149
+#: ../../../library/asyncio-dev.rst:150
 msgid ""
 "Network logging can block the event loop. It is recommended to use a "
-"separate thread for handling logs or use non-blocking IO. For example, see :"
-"ref:`blocking-handlers`."
+"separate thread for handling logs or use non-blocking IO. For example, "
+"see :ref:`blocking-handlers`."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:157
+#: ../../../library/asyncio-dev.rst:158
 msgid "Detect never-awaited coroutines"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:159
+#: ../../../library/asyncio-dev.rst:160
 msgid ""
 "When a coroutine function is called, but not awaited (e.g. ``coro()`` "
-"instead of ``await coro()``) or the coroutine is not scheduled with :meth:"
-"`asyncio.create_task`, asyncio will emit a :exc:`RuntimeWarning`::"
+"instead of ``await coro()``) or the coroutine is not scheduled "
+"with :meth:`asyncio.create_task`, asyncio will emit a :exc:`RuntimeWarning`::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:174 ../../../library/asyncio-dev.rst:219
-#: ../../../library/asyncio-dev.rst:393 ../../../library/asyncio-dev.rst:450
+#: ../../../library/asyncio-dev.rst:175 ../../../library/asyncio-dev.rst:220
+#: ../../../library/asyncio-dev.rst:394 ../../../library/asyncio-dev.rst:451
 msgid "Output::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:179 ../../../library/asyncio-dev.rst:235
+#: ../../../library/asyncio-dev.rst:180 ../../../library/asyncio-dev.rst:236
 msgid "Output in debug mode::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:192
+#: ../../../library/asyncio-dev.rst:193
 msgid ""
-"The usual fix is to either await the coroutine or call the :meth:`asyncio."
-"create_task` function::"
+"The usual fix is to either await the coroutine or call "
+"the :meth:`asyncio.create_task` function::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:200
+#: ../../../library/asyncio-dev.rst:201
 msgid "Detect never-retrieved exceptions"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:202
+#: ../../../library/asyncio-dev.rst:203
 msgid ""
 "If a :meth:`Future.set_exception` is called but the Future object is never "
 "awaited on, the exception would never be propagated to the user code.  In "
@@ -243,32 +245,32 @@ msgid ""
 "garbage collected."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:207
+#: ../../../library/asyncio-dev.rst:208
 msgid "Example of an unhandled exception::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:230
+#: ../../../library/asyncio-dev.rst:231
 msgid ""
 ":ref:`Enable the debug mode <asyncio-debug-mode>` to get the traceback where "
 "the task was created::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:254
+#: ../../../library/asyncio-dev.rst:255
 msgid "Asynchronous generators best practices"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:256
+#: ../../../library/asyncio-dev.rst:257
 msgid ""
 "Writing correct and efficient asyncio code requires awareness of certain "
 "pitfalls. This section outlines essential best practices that can save you "
 "hours of debugging."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:261
+#: ../../../library/asyncio-dev.rst:262
 msgid "Close asynchronous generators explicitly"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:263
+#: ../../../library/asyncio-dev.rst:264
 msgid ""
 "It is recommended to manually close the :term:`asynchronous generator "
 "<asynchronous generator iterator>`. If a generator exits early - for "
@@ -278,46 +280,47 @@ msgid ""
 "shutdown when the async-generator's garbage collection hook is called."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:271
+#: ../../../library/asyncio-dev.rst:272
 msgid ""
-"To avoid this, explicitly close the generator by calling its :meth:`~agen."
-"aclose` method, or use the :func:`contextlib.aclosing` context manager::"
+"To avoid this, explicitly close the generator by calling "
+"its :meth:`~agen.aclose` method, or use the :func:`contextlib.aclosing` "
+"context manager::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:289
+#: ../../../library/asyncio-dev.rst:290
 msgid ""
 "As noted above, the cleanup code for these asynchronous generators is "
 "deferred. The following example demonstrates that the finalization of an "
 "asynchronous generator can occur in an unexpected order::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:319
+#: ../../../library/asyncio-dev.rst:320
 msgid "For this example, we get the following output::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:336
+#: ../../../library/asyncio-dev.rst:337
 msgid ""
 "The ``cursor()`` asynchronous generator was finalized before the ``rows`` "
 "generator - an unexpected behavior."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:339
+#: ../../../library/asyncio-dev.rst:340
 msgid ""
 "The example can be fixed by explicitly closing the ``cursor`` and ``rows`` "
 "async-generators::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:352
+#: ../../../library/asyncio-dev.rst:353
 msgid "Create asynchronous generators only when the event loop is running"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:354
+#: ../../../library/asyncio-dev.rst:355
 msgid ""
 "It is recommended to create :term:`asynchronous generators <asynchronous "
 "generator iterator>` only after the event loop has been created."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:358
+#: ../../../library/asyncio-dev.rst:359
 msgid ""
 "To ensure that asynchronous generators close reliably, the event loop uses "
 "the :func:`sys.set_asyncgen_hooks` function to register callback functions. "
@@ -325,21 +328,21 @@ msgid ""
 "it in a consistent state."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:363
+#: ../../../library/asyncio-dev.rst:364
 msgid ""
 "When the :meth:`loop.shutdown_asyncgens() <asyncio.loop.shutdown_asyncgens>` "
 "function is called, the running generators are stopped gracefully and the "
 "list is cleared."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:367
+#: ../../../library/asyncio-dev.rst:368
 msgid ""
 "The asynchronous generator invokes the corresponding system hook during its "
 "first iteration. At the same time, the generator records that the hook has "
 "been called and does not call it again."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:371
+#: ../../../library/asyncio-dev.rst:372
 msgid ""
 "Therefore, if iteration begins before the event loop is created, the event "
 "loop will not be able to add the generator to its list of active generators "
@@ -348,30 +351,31 @@ msgid ""
 "necessary."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:377
+#: ../../../library/asyncio-dev.rst:378
 msgid "Consider the following example::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:403
+#: ../../../library/asyncio-dev.rst:404
 msgid "This example can be fixed as follows::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:422
+#: ../../../library/asyncio-dev.rst:423
 msgid "Avoid concurrent iteration and closure of the same generator"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:424
+#: ../../../library/asyncio-dev.rst:425
 msgid ""
-"Async generators may be reentered while another :meth:`~agen.__anext__` / :"
-"meth:`~agen.athrow` / :meth:`~agen.aclose` call is in progress. This may "
-"lead to an inconsistent state of the async generator and can cause errors."
+"Async generators may be reentered while "
+"another :meth:`~agen.__anext__` / :meth:`~agen.athrow` / :meth:`~agen.aclose` "
+"call is in progress. This may lead to an inconsistent state of the async "
+"generator and can cause errors."
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:429
+#: ../../../library/asyncio-dev.rst:430
 msgid "Let's consider the following example::"
 msgstr ""
 
-#: ../../../library/asyncio-dev.rst:471
+#: ../../../library/asyncio-dev.rst:472
 msgid ""
 "Therefore, it is recommended to avoid using asynchronous generators in "
 "parallel tasks or across multiple event loops."
