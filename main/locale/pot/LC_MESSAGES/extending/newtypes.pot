@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.16\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 15:56+0000\n"
+"POT-Creation-Date: 2026-12-15 05:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -308,7 +308,7 @@ msgstr ""
 #: ../../../extending/newtypes.rst:308
 msgid ""
 "As with the :c:member:`~PyTypeObject.tp_methods` table, a sentinel entry "
-"with a :c:member:`~PyMethodDef.ml_name` value of ``NULL`` is required."
+"with a :c:member:`~PyMemberDef.name` value of ``NULL`` is required."
 msgstr ""
 
 #: ../../../extending/newtypes.rst:322
@@ -555,11 +555,18 @@ msgid ""
 "references (by calling :c:func:`PyObject_ClearWeakRefs`)::"
 msgstr ""
 
-#: ../../../extending/newtypes.rst:589
+#: ../../../extending/newtypes.rst:587
+msgid ""
+"If the type has a finalizer (:c:member:`~PyTypeObject.tp_finalize`), clear "
+"weak references after calling :c:func:`PyObject_CallFinalizerFromDealloc`, "
+"because the finalizer can resurrect the object."
+msgstr ""
+
+#: ../../../extending/newtypes.rst:593
 msgid "More Suggestions"
 msgstr ""
 
-#: ../../../extending/newtypes.rst:591
+#: ../../../extending/newtypes.rst:595
 msgid ""
 "In order to learn how to implement any specific method for your new data "
 "type, get the :term:`CPython` source code.  Go to the :file:`Objects` "
@@ -568,27 +575,27 @@ msgid ""
 "function you want to implement."
 msgstr ""
 
-#: ../../../extending/newtypes.rst:597
+#: ../../../extending/newtypes.rst:601
 msgid ""
 "When you need to verify that an object is a concrete instance of the type "
 "you are implementing, use the :c:func:`PyObject_TypeCheck` function.  A "
 "sample of its use might be something like the following::"
 msgstr ""
 
-#: ../../../extending/newtypes.rst:607
+#: ../../../extending/newtypes.rst:611
 msgid "Download CPython source releases."
 msgstr ""
 
-#: ../../../extending/newtypes.rst:608
+#: ../../../extending/newtypes.rst:612
 msgid "https://www.python.org/downloads/source/"
 msgstr ""
 
-#: ../../../extending/newtypes.rst:610
+#: ../../../extending/newtypes.rst:614
 msgid ""
 "The CPython project on GitHub, where the CPython source code is developed."
 msgstr ""
 
-#: ../../../extending/newtypes.rst:611
+#: ../../../extending/newtypes.rst:615
 msgid "https://github.com/python/cpython"
 msgstr ""
 
