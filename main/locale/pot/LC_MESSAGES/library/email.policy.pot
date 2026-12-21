@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.16\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 09:54+0000\n"
+"POT-Creation-Date: 2026-12-21 18:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,40 +49,41 @@ msgstr ""
 #: ../../../library/email.policy.rst:28
 msgid ""
 "A :class:`Policy` object encapsulates a set of attributes and methods that "
-"control the behavior of various components of the email package during use. :"
-"class:`Policy` instances can be passed to various classes and methods in the "
-"email package to alter the default behavior.  The settable values and their "
-"defaults are described below."
+"control the behavior of various components of the email package during "
+"use. :class:`Policy` instances can be passed to various classes and methods "
+"in the email package to alter the default behavior.  The settable values and "
+"their defaults are described below."
 msgstr ""
 
 #: ../../../library/email.policy.rst:34
 msgid ""
 "There is a default policy used by all classes in the email package.  For all "
 "of the :mod:`~email.parser` classes and the related convenience functions, "
-"and for the :class:`~email.message.Message` class, this is the :class:"
-"`Compat32` policy, via its corresponding pre-defined instance :const:"
-"`compat32`.  This policy provides for complete backward compatibility (in "
-"some cases, including bug compatibility) with the pre-Python3.3 version of "
-"the email package."
+"and for the :class:`~email.message.Message` class, this is "
+"the :class:`Compat32` policy, via its corresponding pre-defined "
+"instance :const:`compat32`.  This policy provides for complete backward "
+"compatibility (in some cases, including bug compatibility) with the pre-"
+"Python3.3 version of the email package."
 msgstr ""
 
 #: ../../../library/email.policy.rst:41
 msgid ""
-"This default value for the *policy* keyword to :class:`~email.message."
-"EmailMessage` is the :class:`EmailPolicy` policy, via its pre-defined "
-"instance :data:`~default`."
+"This default value for the *policy* keyword "
+"to :class:`~email.message.EmailMessage` is the :class:`EmailPolicy` policy, "
+"via its pre-defined instance :data:`~default`."
 msgstr ""
 
 #: ../../../library/email.policy.rst:45
 msgid ""
-"When a :class:`~email.message.Message` or :class:`~email.message."
-"EmailMessage` object is created, it acquires a policy.  If the message is "
-"created by a :mod:`~email.parser`, a policy passed to the parser will be the "
-"policy used by the message it creates.  If the message is created by the "
-"program, then the policy can be specified when it is created.  When a "
-"message is passed to a :mod:`~email.generator`, the generator uses the "
-"policy from the message by default, but you can also pass a specific policy "
-"to the generator that will override the one stored on the message object."
+"When a :class:`~email.message.Message` "
+"or :class:`~email.message.EmailMessage` object is created, it acquires a "
+"policy.  If the message is created by a :mod:`~email.parser`, a policy "
+"passed to the parser will be the policy used by the message it creates.  If "
+"the message is created by the program, then the policy can be specified when "
+"it is created.  When a message is passed to a :mod:`~email.generator`, the "
+"generator uses the policy from the message by default, but you can also pass "
+"a specific policy to the generator that will override the one stored on the "
+"message object."
 msgstr ""
 
 #: ../../../library/email.policy.rst:54
@@ -109,8 +110,8 @@ msgstr ""
 #: ../../../library/email.policy.rst:69
 msgid ""
 ":class:`Policy` instances are immutable, but they can be cloned, accepting "
-"the same keyword arguments as the class constructor and returning a new :"
-"class:`Policy` instance that is a copy of the original but with the "
+"the same keyword arguments as the class constructor and returning a "
+"new :class:`Policy` instance that is a copy of the original but with the "
 "specified attributes values changed."
 msgstr ""
 
@@ -227,9 +228,9 @@ msgstr ""
 
 #: ../../../library/email.policy.rst:206
 msgid ""
-"If :const:`True`, any defects encountered will be raised as errors.  If :"
-"const:`False` (the default), defects will be passed to the :meth:"
-"`register_defect` method."
+"If :const:`True`, any defects encountered will be raised as errors.  "
+"If :const:`False` (the default), defects will be passed to "
+"the :meth:`register_defect` method."
 msgstr ""
 
 #: ../../../library/email.policy.rst:213
@@ -242,24 +243,24 @@ msgstr ""
 #: ../../../library/email.policy.rst:223
 msgid ""
 "A factory function for constructing a new empty message object.  Used by the "
-"parser when building messages.  Defaults to ``None``, in which case :class:"
-"`~email.message.Message` is used."
+"parser when building messages.  Defaults to ``None``, in which "
+"case :class:`~email.message.Message` is used."
 msgstr ""
 
 #: ../../../library/email.policy.rst:232
 msgid ""
-"If ``True`` (the default), the generator will raise :exc:`~email.errors."
-"HeaderWriteError` instead of writing a header that is improperly folded or "
-"delimited, such that it would be parsed as multiple headers or joined with "
-"adjacent data. Such headers can be generated by custom header classes or "
-"bugs in the ``email`` module."
+"If ``True`` (the default), the generator will "
+"raise :exc:`~email.errors.HeaderWriteError` instead of writing a header that "
+"is improperly folded or delimited, such that it would be parsed as multiple "
+"headers or joined with adjacent data. Such headers can be generated by "
+"custom header classes or bugs in the ``email`` module."
 msgstr ""
 
 #: ../../../library/email.policy.rst:239
 msgid ""
-"As it's a security feature, this defaults to ``True`` even in the :class:"
-"`~email.policy.Compat32` policy. For backwards compatible, but unsafe, "
-"behavior, it must be set to ``False`` explicitly."
+"As it's a security feature, this defaults to ``True`` even in "
+"the :class:`~email.policy.Compat32` policy. For backwards compatible, but "
+"unsafe, behavior, it must be set to ``False`` explicitly."
 msgstr ""
 
 #: ../../../library/email.policy.rst:247
@@ -275,33 +276,41 @@ msgid ""
 "by the keyword arguments."
 msgstr ""
 
-#: ../../../library/email.policy.rst:258
+#: ../../../library/email.policy.rst:257
+msgid "This method is also used by :func:`copy.replace`."
+msgstr ""
+
+#: ../../../library/email.policy.rst:259
+msgid "Added support for :func:`copy.replace`."
+msgstr ""
+
+#: ../../../library/email.policy.rst:263
 msgid ""
 "The remaining :class:`Policy` methods are called by the email package code, "
 "and are not intended to be called by an application using the email package. "
 "A custom policy must implement all of these methods."
 msgstr ""
 
-#: ../../../library/email.policy.rst:265
+#: ../../../library/email.policy.rst:270
 msgid ""
 "Handle a *defect* found on *obj*.  When the email package calls this method, "
 "*defect* will always be a subclass of :class:`~email.errors.MessageDefect`."
 msgstr ""
 
-#: ../../../library/email.policy.rst:269
+#: ../../../library/email.policy.rst:274
 msgid ""
 "The default implementation checks the :attr:`raise_on_defect` flag.  If it "
 "is ``True``, *defect* is raised as an exception.  If it is ``False`` (the "
 "default), *obj* and *defect* are passed to :meth:`register_defect`."
 msgstr ""
 
-#: ../../../library/email.policy.rst:276
+#: ../../../library/email.policy.rst:281
 msgid ""
 "Register a *defect* on *obj*.  In the email package, *defect* will always be "
 "a subclass of :class:`~email.errors.MessageDefect`."
 msgstr ""
 
-#: ../../../library/email.policy.rst:279
+#: ../../../library/email.policy.rst:284
 msgid ""
 "The default implementation calls the ``append`` method of the ``defects`` "
 "attribute of *obj*.  When the email package calls :attr:`handle_defect`, "
@@ -311,19 +320,20 @@ msgid ""
 "defects in parsed messages will raise unexpected errors."
 msgstr ""
 
-#: ../../../library/email.policy.rst:289
+#: ../../../library/email.policy.rst:294
 msgid "Return the maximum allowed number of headers named *name*."
 msgstr ""
 
-#: ../../../library/email.policy.rst:291
+#: ../../../library/email.policy.rst:296
 msgid ""
-"Called when a header is added to an :class:`~email.message.EmailMessage` or :"
-"class:`~email.message.Message` object.  If the returned value is not ``0`` "
-"or ``None``, and there are already a number of headers with the name *name* "
-"greater than or equal to the value returned, a :exc:`ValueError` is raised."
+"Called when a header is added to an :class:`~email.message.EmailMessage` "
+"or :class:`~email.message.Message` object.  If the returned value is not "
+"``0`` or ``None``, and there are already a number of headers with the name "
+"*name* greater than or equal to the value returned, a :exc:`ValueError` is "
+"raised."
 msgstr ""
 
-#: ../../../library/email.policy.rst:297
+#: ../../../library/email.policy.rst:302
 msgid ""
 "Because the default behavior of ``Message.__setitem__`` is to append the "
 "value to the list of headers, it is easy to create duplicate headers without "
@@ -333,11 +343,11 @@ msgid ""
 "faithfully produce as many headers as exist in the message being parsed.)"
 msgstr ""
 
-#: ../../../library/email.policy.rst:305
+#: ../../../library/email.policy.rst:310
 msgid "The default implementation returns ``None`` for all header names."
 msgstr ""
 
-#: ../../../library/email.policy.rst:310
+#: ../../../library/email.policy.rst:315
 msgid ""
 "The email package calls this method with a list of strings, each string "
 "ending with the line separation characters found in the source being "
@@ -347,7 +357,7 @@ msgid ""
 "the parsed header."
 msgstr ""
 
-#: ../../../library/email.policy.rst:317
+#: ../../../library/email.policy.rst:322
 msgid ""
 "If an implementation wishes to retain compatibility with the existing email "
 "package policies, *name* should be the case preserved name (all characters "
@@ -356,16 +366,16 @@ msgid ""
 "stripped of leading whitespace."
 msgstr ""
 
-#: ../../../library/email.policy.rst:323
+#: ../../../library/email.policy.rst:328
 msgid "*sourcelines* may contain surrogateescaped binary data."
 msgstr ""
 
-#: ../../../library/email.policy.rst:325 ../../../library/email.policy.rst:341
-#: ../../../library/email.policy.rst:357
+#: ../../../library/email.policy.rst:330 ../../../library/email.policy.rst:346
+#: ../../../library/email.policy.rst:362
 msgid "There is no default implementation"
 msgstr ""
 
-#: ../../../library/email.policy.rst:330
+#: ../../../library/email.policy.rst:335
 msgid ""
 "The email package calls this method with the name and value provided by the "
 "application program when the application program is modifying a ``Message`` "
@@ -374,14 +384,14 @@ msgid ""
 "``Message`` to represent the header."
 msgstr ""
 
-#: ../../../library/email.policy.rst:336
+#: ../../../library/email.policy.rst:341
 msgid ""
 "If an implementation wishes to retain compatibility with the existing email "
 "package policies, the *name* and *value* should be strings or string "
 "subclasses that do not change the content of the passed in arguments."
 msgstr ""
 
-#: ../../../library/email.policy.rst:346
+#: ../../../library/email.policy.rst:351
 msgid ""
 "The email package calls this method with the *name* and *value* currently "
 "stored in the ``Message`` when that header is requested by the application "
@@ -392,48 +402,48 @@ msgid ""
 "returned to the application."
 msgstr ""
 
-#: ../../../library/email.policy.rst:354
+#: ../../../library/email.policy.rst:359
 msgid ""
 "*value* may contain surrogateescaped binary data.  There should be no "
 "surrogateescaped binary data in the value returned by the method."
 msgstr ""
 
-#: ../../../library/email.policy.rst:362
+#: ../../../library/email.policy.rst:367
 msgid ""
 "The email package calls this method with the *name* and *value* currently "
 "stored in the ``Message`` for a given header.  The method should return a "
 "string that represents that header \"folded\" correctly (according to the "
-"policy settings) by composing the *name* with the *value* and inserting :"
-"attr:`linesep` characters at the appropriate places.  See :rfc:`5322` for a "
-"discussion of the rules for folding email headers."
+"policy settings) by composing the *name* with the *value* and "
+"inserting :attr:`linesep` characters at the appropriate places.  "
+"See :rfc:`5322` for a discussion of the rules for folding email headers."
 msgstr ""
 
-#: ../../../library/email.policy.rst:369
+#: ../../../library/email.policy.rst:374
 msgid ""
 "*value* may contain surrogateescaped binary data.  There should be no "
 "surrogateescaped binary data in the string returned by the method."
 msgstr ""
 
-#: ../../../library/email.policy.rst:375
+#: ../../../library/email.policy.rst:380
 msgid ""
 "The same as :meth:`fold`, except that the returned value should be a bytes "
 "object rather than a string."
 msgstr ""
 
-#: ../../../library/email.policy.rst:378
+#: ../../../library/email.policy.rst:383
 msgid ""
 "*value* may contain surrogateescaped binary data.  These could be converted "
 "back into binary data in the returned bytes object."
 msgstr ""
 
-#: ../../../library/email.policy.rst:385
+#: ../../../library/email.policy.rst:390
 msgid ""
 "This concrete :class:`Policy` provides behavior that is intended to be fully "
 "compliant with the current email RFCs.  These include (but are not limited "
 "to) :rfc:`5322`, :rfc:`2047`, and the current MIME RFCs."
 msgstr ""
 
-#: ../../../library/email.policy.rst:389
+#: ../../../library/email.policy.rst:394
 msgid ""
 "This policy adds new header parsing and folding algorithms.  Instead of "
 "simple strings, headers are ``str`` subclasses with attributes that depend "
@@ -441,90 +451,90 @@ msgid ""
 "implement :rfc:`2047` and :rfc:`5322`."
 msgstr ""
 
-#: ../../../library/email.policy.rst:394
+#: ../../../library/email.policy.rst:399
 msgid ""
 "The default value for the :attr:`~email.policy.Policy.message_factory` "
 "attribute is :class:`~email.message.EmailMessage`."
 msgstr ""
 
-#: ../../../library/email.policy.rst:397
+#: ../../../library/email.policy.rst:402
 msgid ""
 "In addition to the settable attributes listed above that apply to all "
 "policies, this policy adds the following additional attributes:"
 msgstr ""
 
-#: ../../../library/email.policy.rst:400
+#: ../../../library/email.policy.rst:405
 msgid "[1]_"
 msgstr ""
 
-#: ../../../library/email.policy.rst:405
+#: ../../../library/email.policy.rst:410
 msgid ""
 "If ``False``, follow :rfc:`5322`, supporting non-ASCII characters in headers "
-"by encoding them as :rfc:`2047` \"encoded words\".  If ``True``, follow :rfc:"
-"`6532` and use ``utf-8`` encoding for headers.  Messages formatted in this "
-"way may be passed to SMTP servers that support the ``SMTPUTF8`` extension (:"
-"rfc:`6531`)."
+"by encoding them as :rfc:`2047` \"encoded words\".  If ``True``, "
+"follow :rfc:`6532` and use ``utf-8`` encoding for headers.  Messages "
+"formatted in this way may be passed to SMTP servers that support the "
+"``SMTPUTF8`` extension (:rfc:`6531`)."
 msgstr ""
 
-#: ../../../library/email.policy.rst:411
+#: ../../../library/email.policy.rst:416
 msgid ""
-"When ``False``, the generator will raise :exc:`~email.errors."
-"HeaderWriteError` if any header includes non-ASCII characters in a context "
-"where :rfc:`2047` does not permit encoded words. This particularly applies "
-"to mailboxes (\"addr-spec\") with non-ASCII characters, which can be created "
-"via :class:`~email.headerregistry.Address`. To use a mailbox with a non-"
-"ASCII domain name with ``utf8=False``, first encode the domain using the "
-"third-party :pypi:`idna` or :pypi:`uts46` module or with :mod:`encodings."
-"idna`. It is not possible to use a non-ASCII username (\"local-part\") in a "
-"mailbox when ``utf8=False``."
+"When ``False``, the generator will "
+"raise :exc:`~email.errors.HeaderWriteError` if any header includes non-ASCII "
+"characters in a context where :rfc:`2047` does not permit encoded words. "
+"This particularly applies to mailboxes (\"addr-spec\") with non-ASCII "
+"characters, which can be created via :class:`~email.headerregistry.Address`. "
+"To use a mailbox with a non-ASCII domain name with ``utf8=False``, first "
+"encode the domain using the third-party :pypi:`idna` or :pypi:`uts46` module "
+"or with :mod:`encodings.idna`. It is not possible to use a non-ASCII "
+"username (\"local-part\") in a mailbox when ``utf8=False``."
 msgstr ""
 
-#: ../../../library/email.policy.rst:422
+#: ../../../library/email.policy.rst:427
 msgid ""
 "Can trigger the raising of :exc:`~email.errors.HeaderWriteError`. (Earlier "
 "versions incorrectly applied :rfc:`2047` in certain contexts, mostly notably "
 "in addr-specs.)"
 msgstr ""
 
-#: ../../../library/email.policy.rst:429
+#: ../../../library/email.policy.rst:434
 msgid ""
-"If the value for a header in the ``Message`` object originated from a :mod:"
-"`~email.parser` (as opposed to being set by a program), this attribute "
-"indicates whether or not a generator should refold that value when "
+"If the value for a header in the ``Message`` object originated from "
+"a :mod:`~email.parser` (as opposed to being set by a program), this "
+"attribute indicates whether or not a generator should refold that value when "
 "transforming the message back into serialized form.  The possible values are:"
 msgstr ""
 
-#: ../../../library/email.policy.rst:436
+#: ../../../library/email.policy.rst:441
 msgid "``none``"
 msgstr ""
 
-#: ../../../library/email.policy.rst:436
+#: ../../../library/email.policy.rst:441
 msgid "all source values use original folding"
 msgstr ""
 
-#: ../../../library/email.policy.rst:438
+#: ../../../library/email.policy.rst:443
 msgid "``long``"
 msgstr ""
 
-#: ../../../library/email.policy.rst:438
+#: ../../../library/email.policy.rst:443
 msgid ""
 "source values that have any line that is longer than ``max_line_length`` "
 "will be refolded"
 msgstr ""
 
-#: ../../../library/email.policy.rst:441
+#: ../../../library/email.policy.rst:446
 msgid "``all``"
 msgstr ""
 
-#: ../../../library/email.policy.rst:441
+#: ../../../library/email.policy.rst:446
 msgid "all values are refolded."
 msgstr ""
 
-#: ../../../library/email.policy.rst:444
+#: ../../../library/email.policy.rst:449
 msgid "The default is ``long``."
 msgstr ""
 
-#: ../../../library/email.policy.rst:449
+#: ../../../library/email.policy.rst:454
 msgid ""
 "A callable that takes two arguments, ``name`` and ``value``, where ``name`` "
 "is a header field name and ``value`` is an unfolded header field value, and "
@@ -535,31 +545,32 @@ msgid ""
 "custom parsing will be added in the future."
 msgstr ""
 
-#: ../../../library/email.policy.rst:460
+#: ../../../library/email.policy.rst:465
 msgid ""
-"An object with at least two methods: get_content and set_content.  When the :"
-"meth:`~email.message.EmailMessage.get_content` or :meth:`~email.message."
-"EmailMessage.set_content` method of an :class:`~email.message.EmailMessage` "
-"object is called, it calls the corresponding method of this object, passing "
-"it the message object as its first argument, and any arguments or keywords "
-"that were passed to it as additional arguments.  By default "
-"``content_manager`` is set to :data:`~email.contentmanager.raw_data_manager`."
+"An object with at least two methods: get_content and set_content.  When "
+"the :meth:`~email.message.EmailMessage.get_content` "
+"or :meth:`~email.message.EmailMessage.set_content` method of "
+"an :class:`~email.message.EmailMessage` object is called, it calls the "
+"corresponding method of this object, passing it the message object as its "
+"first argument, and any arguments or keywords that were passed to it as "
+"additional arguments.  By default ``content_manager`` is set "
+"to :data:`~email.contentmanager.raw_data_manager`."
 msgstr ""
 
-#: ../../../library/email.policy.rst:472 ../../../library/email.policy.rst:630
+#: ../../../library/email.policy.rst:477 ../../../library/email.policy.rst:635
 msgid ""
 "The class provides the following concrete implementations of the abstract "
 "methods of :class:`Policy`:"
 msgstr ""
 
-#: ../../../library/email.policy.rst:478
+#: ../../../library/email.policy.rst:483
 msgid ""
 "Returns the value of the :attr:`~email.headerregistry.BaseHeader.max_count` "
 "attribute of the specialized class used to represent the header with the "
 "given name."
 msgstr ""
 
-#: ../../../library/email.policy.rst:486 ../../../library/email.policy.rst:636
+#: ../../../library/email.policy.rst:491 ../../../library/email.policy.rst:641
 msgid ""
 "The name is parsed as everything up to the '``:``' and returned unmodified.  "
 "The value is determined by stripping leading whitespace off the remainder of "
@@ -567,7 +578,7 @@ msgid ""
 "trailing carriage return or linefeed characters."
 msgstr ""
 
-#: ../../../library/email.policy.rst:494
+#: ../../../library/email.policy.rst:499
 msgid ""
 "The name is returned unchanged.  If the input value has a ``name`` attribute "
 "and it matches *name* ignoring case, the value is returned unchanged.  "
@@ -576,7 +587,7 @@ msgid ""
 "``ValueError`` is raised if the input value contains CR or LF characters."
 msgstr ""
 
-#: ../../../library/email.policy.rst:504
+#: ../../../library/email.policy.rst:509
 msgid ""
 "If the value has a ``name`` attribute, it is returned to unmodified. "
 "Otherwise the *name*, and the *value* with any CR or LF characters removed, "
@@ -585,7 +596,7 @@ msgid ""
 "character glyph."
 msgstr ""
 
-#: ../../../library/email.policy.rst:513
+#: ../../../library/email.policy.rst:518
 msgid ""
 "Header folding is controlled by the :attr:`refold_source` policy setting. A "
 "value is considered to be a 'source value' if and only if it does not have a "
@@ -597,7 +608,7 @@ msgid ""
 "current policy."
 msgstr ""
 
-#: ../../../library/email.policy.rst:522
+#: ../../../library/email.policy.rst:527
 msgid ""
 "Source values are split into lines using :meth:`~str.splitlines`.  If the "
 "value is not to be refolded, the lines are rejoined using the ``linesep`` "
@@ -607,21 +618,21 @@ msgid ""
 "using the ``unknown-8bit`` charset."
 msgstr ""
 
-#: ../../../library/email.policy.rst:532
+#: ../../../library/email.policy.rst:537
 msgid ""
 "The same as :meth:`fold` if :attr:`~Policy.cte_type` is ``7bit``, except "
 "that the returned value is bytes."
 msgstr ""
 
-#: ../../../library/email.policy.rst:535
+#: ../../../library/email.policy.rst:540
 msgid ""
 "If :attr:`~Policy.cte_type` is ``8bit``, non-ASCII binary data is converted "
 "back into bytes.  Headers with binary data are not refolded, regardless of "
-"the ``refold_header`` setting, since there is no way to know whether the "
+"the ``refold_source`` setting, since there is no way to know whether the "
 "binary data consists of single byte characters or multibyte characters."
 msgstr ""
 
-#: ../../../library/email.policy.rst:542
+#: ../../../library/email.policy.rst:547
 msgid ""
 "The following instances of :class:`EmailPolicy` provide defaults suitable "
 "for specific application domains.  Note that in the future the behavior of "
@@ -629,84 +640,84 @@ msgid ""
 "conform even more closely to the RFCs relevant to their domains."
 msgstr ""
 
-#: ../../../library/email.policy.rst:550
+#: ../../../library/email.policy.rst:555
 msgid ""
 "An instance of ``EmailPolicy`` with all defaults unchanged.  This policy "
 "uses the standard Python ``\\n`` line endings rather than the RFC-correct "
 "``\\r\\n``."
 msgstr ""
 
-#: ../../../library/email.policy.rst:557
+#: ../../../library/email.policy.rst:562
 msgid ""
 "Suitable for serializing messages in conformance with the email RFCs. Like "
 "``default``, but with ``linesep`` set to ``\\r\\n``, which is RFC compliant."
 msgstr ""
 
-#: ../../../library/email.policy.rst:564
+#: ../../../library/email.policy.rst:569
 msgid ""
 "The same as ``SMTP`` except that :attr:`~EmailPolicy.utf8` is ``True``. "
 "Useful for serializing messages to a message store without using encoded "
 "words in the headers.  Should only be used for SMTP transmission if the "
-"sender or recipient addresses have non-ASCII characters (the :meth:`smtplib."
-"SMTP.send_message` method handles this automatically)."
+"sender or recipient addresses have non-ASCII characters "
+"(the :meth:`smtplib.SMTP.send_message` method handles this automatically)."
 msgstr ""
 
-#: ../../../library/email.policy.rst:573
+#: ../../../library/email.policy.rst:578
 msgid ""
 "Suitable for serializing headers with for use in HTTP traffic.  Like "
 "``SMTP`` except that ``max_line_length`` is set to ``None`` (unlimited)."
 msgstr ""
 
-#: ../../../library/email.policy.rst:579
+#: ../../../library/email.policy.rst:584
 msgid ""
 "Convenience instance.  The same as ``default`` except that "
 "``raise_on_defect`` is set to ``True``.  This allows any policy to be made "
 "strict by writing::"
 msgstr ""
 
-#: ../../../library/email.policy.rst:586
+#: ../../../library/email.policy.rst:591
 msgid ""
 "With all of these :class:`EmailPolicies <.EmailPolicy>`, the effective API "
 "of the email package is changed from the Python 3.2 API in the following "
 "ways:"
 msgstr ""
 
-#: ../../../library/email.policy.rst:589
+#: ../../../library/email.policy.rst:594
 msgid ""
 "Setting a header on a :class:`~email.message.Message` results in that header "
 "being parsed and a header object created."
 msgstr ""
 
-#: ../../../library/email.policy.rst:592
+#: ../../../library/email.policy.rst:597
 msgid ""
 "Fetching a header value from a :class:`~email.message.Message` results in "
 "that header being parsed and a header object created and returned."
 msgstr ""
 
-#: ../../../library/email.policy.rst:596
+#: ../../../library/email.policy.rst:601
 msgid ""
 "Any header object, or any header that is refolded due to the policy "
 "settings, is folded using an algorithm that fully implements the RFC folding "
 "algorithms, including knowing where encoded words are required and allowed."
 msgstr ""
 
-#: ../../../library/email.policy.rst:601
+#: ../../../library/email.policy.rst:606
 msgid ""
-"From the application view, this means that any header obtained through the :"
-"class:`~email.message.EmailMessage` is a header object with extra "
+"From the application view, this means that any header obtained through "
+"the :class:`~email.message.EmailMessage` is a header object with extra "
 "attributes, whose string value is the fully decoded value of the header.  "
 "Likewise, a header may be assigned a new value, or a new header created, "
 "using a string, and the policy will take care of converting the string into "
 "the correct RFC encoded form."
 msgstr ""
 
-#: ../../../library/email.policy.rst:608
+#: ../../../library/email.policy.rst:613
 msgid ""
-"The header objects and their attributes are described in :mod:`~email."
-"headerregistry`."
+"The header objects and their attributes are described "
+"in :mod:`~email.headerregistry`."
 msgstr ""
 
-#: ../../../library/email.policy.rst:615
+#: ../../../library/email.policy.rst:620
 msgid ""
 "This concrete :class:`Policy` is the backward compatibility policy.  It "
 "replicates the behavior of the email package in Python 3.2.  The :mod:`!"
@@ -715,28 +726,28 @@ msgid ""
 "package is to maintain compatibility with Python 3.2."
 msgstr ""
 
-#: ../../../library/email.policy.rst:621
+#: ../../../library/email.policy.rst:626
 msgid ""
-"The following attributes have values that are different from the :class:"
-"`Policy` default:"
+"The following attributes have values that are different from "
+"the :class:`Policy` default:"
 msgstr ""
 
-#: ../../../library/email.policy.rst:627
+#: ../../../library/email.policy.rst:632
 msgid "The default is ``True``."
 msgstr ""
 
-#: ../../../library/email.policy.rst:644
+#: ../../../library/email.policy.rst:649
 msgid "The name and value are returned unmodified."
 msgstr ""
 
-#: ../../../library/email.policy.rst:649
+#: ../../../library/email.policy.rst:654
 msgid ""
-"If the value contains binary data, it is converted into a :class:`~email."
-"header.Header` object using the ``unknown-8bit`` charset. Otherwise it is "
-"returned unmodified."
+"If the value contains binary data, it is converted into "
+"a :class:`~email.header.Header` object using the ``unknown-8bit`` charset. "
+"Otherwise it is returned unmodified."
 msgstr ""
 
-#: ../../../library/email.policy.rst:656
+#: ../../../library/email.policy.rst:661
 msgid ""
 "Headers are folded using the :class:`~email.header.Header` folding "
 "algorithm, which preserves existing line breaks in the value, and wraps each "
@@ -744,7 +755,7 @@ msgid ""
 "encoded using the ``unknown-8bit`` charset."
 msgstr ""
 
-#: ../../../library/email.policy.rst:664
+#: ../../../library/email.policy.rst:669
 msgid ""
 "Headers are folded using the :class:`~email.header.Header` folding "
 "algorithm, which preserves existing line breaks in the value, and wraps each "
@@ -754,24 +765,24 @@ msgid ""
 "and any (RFC invalid) binary data it may contain."
 msgstr ""
 
-#: ../../../library/email.policy.rst:674
+#: ../../../library/email.policy.rst:679
 msgid ""
 "An instance of :class:`Compat32`, providing  backward compatibility with the "
 "behavior of the email package in Python 3.2."
 msgstr ""
 
-#: ../../../library/email.policy.rst:679
+#: ../../../library/email.policy.rst:684
 msgid ""
-"The :const:`compat32` policy should not be used as a policy for :class:"
-"`~email.message.EmailMessage` objects, and should only be used to serialize "
-"messages that were created using the :const:`compat32` policy."
+"The :const:`compat32` policy should not be used as a policy "
+"for :class:`~email.message.EmailMessage` objects, and should only be used to "
+"serialize messages that were created using the :const:`compat32` policy."
 msgstr ""
 
-#: ../../../library/email.policy.rst:686
+#: ../../../library/email.policy.rst:691
 msgid "Footnotes"
 msgstr ""
 
-#: ../../../library/email.policy.rst:687
+#: ../../../library/email.policy.rst:692
 msgid ""
 "Originally added in 3.3 as a :term:`provisional feature <provisional "
 "package>`."

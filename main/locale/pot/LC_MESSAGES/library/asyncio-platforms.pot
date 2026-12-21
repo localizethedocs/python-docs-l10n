@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.16\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 09:54+0000\n"
+"POT-Creation-Date: 2026-12-21 18:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -86,6 +86,7 @@ msgid ""
 msgstr ""
 
 #: ../../../library/asyncio-platforms.rst:55
+#: ../../../library/asyncio-platforms.rst:67
 msgid ""
 ":meth:`loop.add_reader` and :meth:`loop.add_writer` only accept socket "
 "handles (e.g. pipe file descriptors are not supported)."
@@ -93,35 +94,35 @@ msgstr ""
 
 #: ../../../library/asyncio-platforms.rst:58
 msgid ""
-"Pipes are not supported, so the :meth:`loop.connect_read_pipe` and :meth:"
-"`loop.connect_write_pipe` methods are not implemented."
+"Pipes are not supported, so the :meth:`loop.connect_read_pipe` "
+"and :meth:`loop.connect_write_pipe` methods are not implemented."
 msgstr ""
 
 #: ../../../library/asyncio-platforms.rst:61
 msgid ""
-":ref:`Subprocesses <asyncio-subprocess>` are not supported, i.e. :meth:`loop."
-"subprocess_exec` and :meth:`loop.subprocess_shell` methods are not "
-"implemented."
+":ref:`Subprocesses <asyncio-subprocess>` are not supported, "
+"i.e. :meth:`loop.subprocess_exec` and :meth:`loop.subprocess_shell` methods "
+"are not implemented."
 msgstr ""
 
 #: ../../../library/asyncio-platforms.rst:65
 msgid ":class:`ProactorEventLoop` has the following limitations:"
 msgstr ""
 
-#: ../../../library/asyncio-platforms.rst:67
+#: ../../../library/asyncio-platforms.rst:72
 msgid ""
-"The :meth:`loop.add_reader` and :meth:`loop.add_writer` methods are not "
-"supported."
+"These methods are now supported.  Previously they "
+"raised :exc:`NotImplementedError`."
 msgstr ""
 
-#: ../../../library/asyncio-platforms.rst:70
+#: ../../../library/asyncio-platforms.rst:75
 msgid ""
 ":meth:`loop.connect_read_pipe` and :meth:`loop.connect_write_pipe` only "
 "accept a handle opened for overlapped I/O. See :ref:`Supported pipe objects "
 "<asyncio-pipe-objects>` for which objects are supported."
 msgstr ""
 
-#: ../../../library/asyncio-platforms.rst:74
+#: ../../../library/asyncio-platforms.rst:79
 msgid ""
 "The resolution of the monotonic clock on Windows is usually around 15.6 "
 "milliseconds.  The best resolution is 0.5 milliseconds. The resolution "
@@ -129,33 +130,34 @@ msgid ""
 "wiki/High_Precision_Event_Timer>`_) and on the Windows configuration."
 msgstr ""
 
-#: ../../../library/asyncio-platforms.rst:84
+#: ../../../library/asyncio-platforms.rst:89
 msgid "Subprocess Support on Windows"
 msgstr ""
 
-#: ../../../library/asyncio-platforms.rst:86
+#: ../../../library/asyncio-platforms.rst:91
 msgid ""
 "On Windows, the default event loop :class:`ProactorEventLoop` supports "
 "subprocesses, whereas :class:`SelectorEventLoop` does not."
 msgstr ""
 
-#: ../../../library/asyncio-platforms.rst:91
+#: ../../../library/asyncio-platforms.rst:96
 msgid "macOS"
 msgstr ""
 
-#: ../../../library/asyncio-platforms.rst:93
+#: ../../../library/asyncio-platforms.rst:98
 msgid "Modern macOS versions are fully supported."
 msgstr ""
 
-#: ../../../library/asyncio-platforms.rst:96
+#: ../../../library/asyncio-platforms.rst:101
 msgid "macOS <= 10.8"
 msgstr ""
 
-#: ../../../library/asyncio-platforms.rst:97
+#: ../../../library/asyncio-platforms.rst:102
 msgid ""
-"On macOS 10.6, 10.7 and 10.8, the default event loop uses :class:`selectors."
-"KqueueSelector`, which does not support character devices on these "
-"versions.  The :class:`SelectorEventLoop` can be manually configured to use :"
-"class:`~selectors.SelectSelector` or :class:`~selectors.PollSelector` to "
-"support character devices on these older versions of macOS.  Example::"
+"On macOS 10.6, 10.7 and 10.8, the default event loop "
+"uses :class:`selectors.KqueueSelector`, which does not support character "
+"devices on these versions.  The :class:`SelectorEventLoop` can be manually "
+"configured to use :class:`~selectors.SelectSelector` "
+"or :class:`~selectors.PollSelector` to support character devices on these "
+"older versions of macOS.  Example::"
 msgstr ""
